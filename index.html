@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Class Inheritance Example</title>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #6dd5ed, #2193b0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      color: white;
+      margin-bottom: 20px;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.2);
+    }
+    .card {
+      background: white;
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+      width: 350px;
+      text-align: center;
+    }
+    label {
+      display: block;
+      margin: 10px 0 5px;
+      font-weight: bold;
+      text-align: left;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+    input:focus {
+      border-color: #2193b0;
+      outline: none;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #2193b0;
+      border: none;
+      border-radius: 10px;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #176480;
+    }
+    #output {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f9f9f9;
+      border-left: 5px solid #2193b0;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 15px;
+      line-height: 1.6;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease-in-out;
+    }
+    #output.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Class Inheritance Project</h1>
+  
+  <div class="card">
+    <form id="studentForm">
+      <label for="name">Name:</label>
+      <input type="text" id="name" value="Mandisa">
+
+      <label for="age">Age:</label>
+      <input type="number" id="age" value="7">
+
+      <label for="grade">Grade:</label>
+      <input type="text" id="grade" value="11">
+
+      <button type="button" onclick="showDetails()">Show Details</button>
+    </form>
+    <div id="output">Enter details and click the button.</div>
+  </div>
+
+  <script>
+    // Parent class
+    class Person {
+      constructor(name, age) {
+        this.name = name;
+        this.age = age;
+      }
+
+      getDetails() {
+        return `Name: ${this.name}, Age: ${this.age}`;
+      }
+    }
+
+    // Child class
+    class Student extends Person {
+      constructor(name, age, grade) {
+        super(name, age);
+        this.grade = grade;
+      }
+
+      getStudentDetails() {
+        return `${this.getDetails()}, Grade: ${this.grade}`;
+      }
+    }
+
+    function showDetails() {
+      // Get values from form
+      let name = document.getElementById("name").value;
+      let age = document.getElementById("age").value;
+      let grade = document.getElementById("grade").value;
+
+      // Create object
+      let student1 = new Student(name, age, grade);
+
+      // Get details
+      let details = student1.getStudentDetails();
+
+      // Display with animation
+      let outputDiv = document.getElementById("output");
+      outputDiv.innerHTML = `<strong>Student Details:</strong> ${details}`;
+      outputDiv.classList.remove("show"); // reset animation
+      void outputDiv.offsetWidth; // trigger reflow
+      outputDiv.classList.add("show"); // play animation
+    }
+  </script>
+
+</body>
+</html>
